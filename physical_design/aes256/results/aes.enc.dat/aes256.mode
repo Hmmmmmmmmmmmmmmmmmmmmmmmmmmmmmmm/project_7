@@ -18,8 +18,10 @@ catch { setOptMode -opt_setup_target_slack 0 }
 catch { setPathGroupOptions tdgp_reg2reg_default -effortLevel high }
 catch { setPathGroupOptions tdgp_reg2reg_default -late -slackAdjustment -0 }
 catch { setExtractRCMode  -effortLevel medium -engine postRoute -incremental false -total_c_th 5 -relative_c_th 0.03 -coupling_c_th 3 }
+catch {setNanoRouteMode -quiet -route_exp_import_backside_layer_on_frontside "true"}
 catch {setNanoRouteMode -quiet -route_detail_use_lef_pin_taper_rule true}
 catch {setNanoRouteMode -quiet -route_detail_use_min_spacing_for_blockage auto}
+catch {setNanoRouteMode -quiet -route_route_side "none"}
 catch {setNanoRouteMode -quiet -extract_design_signature 95025877}
 catch {setNanoRouteMode -quiet -extract_rc_model_file "${::IMEX::libVar}/misc/rc_model.bin"}
 catch {setNanoRouteMode -quiet -route_extract_third_party_compatible false}
@@ -31,15 +33,21 @@ catch { setPlaceMode -place_global_exp_allow_missing_scan_chain true }
 catch { setPlaceMode -place_global_ignore_scan true }
 catch { setPlaceMode -place_global_reorder_scan false }
 catch { setIlmMode -keepHighFanoutPorts true -keepLoopBack false -keepInstInSdc false -keepFlatten true }
+catch { setActiveLogicViewMode -keepHighFanoutCriticalInsts false }
 catch { setUsefulSkewMode -opt_skew_eco_route false }
 catch { setSrouteMode -viaConnectToShape noshape }
+catch { setDelayCalMode -combine_mmmc early_late_corner }
+catch { setDelayCalMode -computeIrms false }
 catch { setDelayCalMode -enable_hier_save_restore_flow false }
 catch { setDelayCalMode -enable_high_fanout true }
 catch { setDelayCalMode -enable_ideal_seq_async_pins false }
 catch { setDelayCalMode -eng_enablePrePlacedFlow false }
+catch { setDelayCalMode -eng_skipRcvSlewAnnotationForMultiDrv false }
 catch { setDelayCalMode -engine aae }
 catch { setDelayCalMode -ignoreNetLoad false }
+catch { setDelayCalMode -sgs2set {} }
 catch { setDelayCalMode -SIAware true }
+catch { setDelayCalMode -siMode opt_signoff }
 catch { setDelayCalMode -socv_accuracy_mode low }
 catch { setPinAssignMode -pinEditInBatch false }
 catch { setAddRingMode -avoid_short false }
@@ -53,6 +61,7 @@ catch { setAddRingMode -skip_via_on_wire_shape noshape }
 catch { setAddRingMode -stacked_via_bottom_layer Metal1 }
 catch { setAddRingMode -stacked_via_top_layer Metal11 }
 catch { setAddRingMode -via_using_exact_crossover_size true }
+catch { setImportMode -config true }
 catch { setImportMode -discardFloatingVNets false }
 catch { setImportMode -keepEmptyModule true }
 catch { setSIMode -separate_delta_delay_on_data true }
